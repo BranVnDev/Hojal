@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Servicios - AutoNova Admin</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23232F3E' width='32' height='32'/%3E%3Cpath d='M8 14h16l-2 8H10l-2-8z' fill='%23FF9900'/%3E%3Ccircle cx='12' cy='24' r='2' fill='%23FF9900'/%3E%3Ccircle cx='20' cy='24' r='2' fill='%23FF9900'/%3E%3Cpath d='M10 14l2-6h8l2 6' stroke='%23FF9900' fill='none' stroke-width='1.5'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin-styles.css">
+</head>
+
+<body>
+    <header class="admin-header">
+        <div class="container">
+            <h1>🔧 Panel de Administración - AutoNova</h1>
+            <p>Gestión de Servicios | <a href="admin.html" style="color: #FF9900;">Volver al Dashboard</a></p>
+        </div>
+    </header>
+
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <a href="admin.html" class="admin-sidebar-link"><svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <rect x="3" y="3" width="6" height="6" stroke="currentColor" stroke-width="1.5" />
+                    <rect x="11" y="3" width="6" height="6" stroke="currentColor" stroke-width="1.5" />
+                    <rect x="3" y="11" width="6" height="6" stroke="currentColor" stroke-width="1.5" />
+                    <rect x="11" y="11" width="6" height="6" stroke="currentColor" stroke-width="1.5" />
+                </svg><span>Dashboard</span></a>
+            <a href="admin-empleados.html" class="admin-sidebar-link"><svg width="20" height="20" viewBox="0 0 20 20"
+                    fill="none">
+                    <circle cx="10" cy="6" r="3" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M4 17C4 13 6 11 10 11C14 11 16 13 16 17" stroke="currentColor" stroke-width="1.5" />
+                </svg><span>Empleados</span></a>
+            <a href="admin-clientes.html" class="admin-sidebar-link"><svg width="20" height="20" viewBox="0 0 20 20"
+                    fill="none">
+                    <circle cx="7" cy="6" r="2" stroke="currentColor" stroke-width="1.5" />
+                    <circle cx="13" cy="6" r="2" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M3 15C3 13 4 12 7 12C10 12 11 13 11 15" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M9 15C9 13 10 12 13 12C16 12 17 13 17 15" stroke="currentColor" stroke-width="1.5" />
+                </svg><span>Clientes</span></a>
+            <a href="admin-productos.html" class="admin-sidebar-link"><svg width="20" height="20" viewBox="0 0 20 20"
+                    fill="none">
+                    <rect x="3" y="5" width="14" height="12" rx="1" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M3 9H17" stroke="currentColor" stroke-width="1.5" />
+                </svg><span>Productos</span></a>
+            <a href="admin-servicios.html" class="admin-sidebar-link active"><svg width="20" height="20"
+                    viewBox="0 0 20 20" fill="none">
+                    <path d="M10 3V7M10 13V17M6 10H2M18 10H14" stroke="currentColor" stroke-width="1.5" />
+                    <circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5" />
+                </svg><span>Servicios</span></a>
+            <a href="admin-ganancias.html" class="admin-sidebar-link"><svg width="20" height="20" viewBox="0 0 20 20"
+                    fill="none">
+                    <path d="M3 15L7 11L11 13L17 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    <path d="M13 7H17V11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg><span>Ganancias</span></a>
+        </aside>
+
+        <main class="admin-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                <h1 style="font-size: 28px;">Gestión de Servicios</h1>
+                <button class="btn-primary" onclick="openModal('add')">+ Nuevo Servicio</button>
+            </div>
+
+            <div class="admin-section" style="margin-bottom: 20px;">
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <input type="text" id="searchInput" placeholder="Buscar por cliente, vehículo..."
+                        style="flex: 1; min-width: 250px; padding: 10px; border: 1px solid #DDD; border-radius: 4px;">
+                    <select style="padding: 10px; border: 1px solid #DDD; border-radius: 4px;">
+                        <option>Todos los estados</option>
+                        <option>Cotizado</option>
+                        <option>En Proceso</option>
+                        <option>Completado</option>
+                        <option>Cancelado</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="admin-section">
+                <table class="crud-table">
+                    <thead>
+                        <tr>
+                            <th>ID Servicio</th>
+                            <th>Cliente</th>
+                            <th>Vehículo</th>
+                            <th>Tipo de Servicio</th>
+                            <th>Fecha Ingreso</th>
+                            <th>Estado</th>
+                            <th>Total</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#SRV-2025-045</td>
+                            <td>Juan Pérez</td>
+                            <td>Honda Civic 2020</td>
+                            <td>Hojalatería + Pintura</td>
+                            <td>18 Nov 2025</td>
+                            <td><span class="badge warning">En Proceso</span></td>
+                            <td>$8,500</td>
+                            <td>
+                                <button class="btn-icon" onclick="viewService(1)" title="Ver"><svg width="16"
+                                        height="16" viewBox="0 0 16 16" fill="none">
+                                        <circle cx="8" cy="8" r="3" stroke="currentColor" />
+                                        <path d="M1 8C1 8 4 3 8 3C12 3 15 8 15 8C15 8 12 13 8 13C4 13 1 8 1 8Z"
+                                            stroke="currentColor" />
+                                    </svg></button>
+                                <button class="btn-icon" onclick="editService(1)" title="Editar"><svg width="16"
+                                        height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M11 2L14 5L5 14H2V11L11 2Z" stroke="currentColor" />
+                                    </svg></button>
+                                <button class="btn-icon danger" onclick="deleteService(1)" title="Eliminar"><svg
+                                        width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path
+                                            d="M3 4H13M5 4V3C5 2.44772 5.44772 2 6 2H10C10.5523 2 11 2.44772 11 3V4M6 7V12M10 7V12M4 4L5 14H11L12 4"
+                                            stroke="currentColor" />
+                                    </svg></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#SRV-2025-044</td>
+                            <td>María González</td>
+                            <td>Toyota Corolla 2019</td>
+                            <td>Cambio de Llantas</td>
+                            <td>17 Nov 2025</td>
+                            <td><span class="badge success">Completado</span></td>
+                            <td>$3,200</td>
+                            <td>
+                                <button class="btn-icon" onclick="viewService(2)" title="Ver"><svg width="16"
+                                        height="16" viewBox="0 0 16 16" fill="none">
+                                        <circle cx="8" cy="8" r="3" stroke="currentColor" />
+                                        <path d="M1 8C1 8 4 3 8 3C12 3 15 8 15 8C15 8 12 13 8 13C4 13 1 8 1 8Z"
+                                            stroke="currentColor" />
+                                    </svg></button>
+                                <button class="btn-icon" onclick="editService(2)" title="Editar"><svg width="16"
+                                        height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M11 2L14 5L5 14H2V11L11 2Z" stroke="currentColor" />
+                                    </svg></button>
+                                <button class="btn-icon danger" onclick="deleteService(2)" title="Eliminar"><svg
+                                        width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path
+                                            d="M3 4H13M5 4V3C5 2.44772 5.44772 2 6 2H10C10.5523 2 11 2.44772 11 3V4M6 7V12M10 7V12M4 4L5 14H11L12 4"
+                                            stroke="currentColor" />
+                                    </svg></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#SRV-2025-043</td>
+                            <td>Carlos Ramírez</td>
+                            <td>Nissan Versa 2021</td>
+                            <td>Reparación de Facia</td>
+                            <td>16 Nov 2025</td>
+                            <td><span class="badge info">Cotizado</span></td>
+                            <td>$4,800</td>
+                            <td>
+                                <button class="btn-icon" onclick="viewService(3)" title="Ver"><svg width="16"
+                                        height="16" viewBox="0 0 16 16" fill="none">
+                                        <circle cx="8" cy="8" r="3" stroke="currentColor" />
+                                        <path d="M1 8C1 8 4 3 8 3C12 3 15 8 15 8C15 8 12 13 8 13C4 13 1 8 1 8Z"
+                                            stroke="currentColor" />
+                                    </svg></button>
+                                <button class="btn-icon" onclick="editService(3)" title="Editar"><svg width="16"
+                                        height="16" viewBox="0 0 16 16" fill="none">
+                                        <path d="M11 2L14 5L5 14H2V11L11 2Z" stroke="currentColor" />
+                                    </svg></button>
+                                <button class="btn-icon danger" onclick="deleteService(3)" title="Eliminar"><svg
+                                        width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                        <path
+                                            d="M3 4H13M5 4V3C5 2.44772 5.44772 2 6 2H10C10.5523 2 11 2.44772 11 3V4M6 7V12M10 7V12M4 4L5 14H11L12 4"
+                                            stroke="currentColor" />
+                                    </svg></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Nuevo Servicio</h2>
+                <span class="modal-close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="form-grid">
+                        <div class="form-group"><label>Cliente *</label><select required>
+                                <option>Seleccionar cliente...</option>
+                            </select></div>
+                        <div class="form-group"><label>Vehículo *</label><select required>
+                                <option>Seleccionar vehículo...</option>
+                            </select></div>
+                        <div class="form-group"><label>Tipo de Servicio *</label><select required>
+                                <option>Hojalatería</option>
+                                <option>Pintura</option>
+                                <option>Mecánica</option>
+                                <option>Llantas</option>
+                            </select></div>
+                        <div class="form-group"><label>Fecha de Ingreso *</label><input type="date" required></div>
+                        <div class="form-group"><label>Total Estimado *</label><input type="number" required></div>
+                        <div class="form-group"><label>Estado *</label><select required>
+                                <option>Cotizado</option>
+                                <option>En Proceso</option>
+                                <option>Completado</option>
+                            </select></div>
+                    </div>
+                    <div class="form-group"><label>Descripción del Servicio</label><textarea rows="4"></textarea></div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn-secondary" onclick="closeModal()">Cancelar</button>
+                        <button type="submit" class="btn-primary">Guardar Servicio</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="admin-crud.js"></script>
+</body>
+
+</html>

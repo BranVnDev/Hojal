@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ganancias y Finanzas - AutoNova Admin</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23232F3E' width='32' height='32'/%3E%3Cpath d='M8 14h16l-2 8H10l-2-8z' fill='%23FF9900'/%3E%3Ccircle cx='12' cy='24' r='2' fill='%23FF9900'/%3E%3Ccircle cx='20' cy='24' r='2' fill='%23FF9900'/%3E%3Cpath d='M10 14l2-6h8l2 6' stroke='%23FF9900' fill='none' stroke-width='1.5'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin-styles.css">
+</head>
+
+<body>
+    <header class="admin-header">
+        <div class="container">
+            <h1>🔧 Panel de Administración - AutoNova</h1>
+            <p>Ganancias y Finanzas | <a href="admin.html" style="color: #FF9900;">Volver al Dashboard</a></p>
+        </div>
+    </header>
+
+    <div class="admin-layout">
+        <aside class="admin-sidebar">
+            <a href="admin.html" class="admin-sidebar-link"><svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <rect x="3" y="3" width="6" height="6" stroke="currentColor" stroke-width="1.5" />
+                    <rect x="11" y="3" width="6" height="6" stroke="currentColor" stroke-width="1.5" />
+                    <rect x="3" y="11" width="6" height="6" stroke="currentColor" stroke-width="1.5" />
+                    <rect x="11" y="11" width="6" height="6" stroke="currentColor" stroke-width="1.5" />
+                </svg><span>Dashboard</span></a>
+            <a href="admin-empleados.html" class="admin-sidebar-link"><svg width="20" height="20" viewBox="0 0 20 20"
+                    fill="none">
+                    <circle cx="10" cy="6" r="3" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M4 17C4 13 6 11 10 11C14 11 16 13 16 17" stroke="currentColor" stroke-width="1.5" />
+                </svg><span>Empleados</span></a>
+            <a href="admin-clientes.html" class="admin-sidebar-link"><svg width="20" height="20" viewBox="0 0 20 20"
+                    fill="none">
+                    <circle cx="7" cy="6" r="2" stroke="currentColor" stroke-width="1.5" />
+                    <circle cx="13" cy="6" r="2" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M3 15C3 13 4 12 7 12C10 12 11 13 11 15" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M9 15C9 13 10 12 13 12C16 12 17 13 17 15" stroke="currentColor" stroke-width="1.5" />
+                </svg><span>Clientes</span></a>
+            <a href="admin-productos.html" class="admin-sidebar-link"><svg width="20" height="20" viewBox="0 0 20 20"
+                    fill="none">
+                    <rect x="3" y="5" width="14" height="12" rx="1" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M3 9H17" stroke="currentColor" stroke-width="1.5" />
+                </svg><span>Productos</span></a>
+            <a href="admin-servicios.html" class="admin-sidebar-link"><svg width="20" height="20" viewBox="0 0 20 20"
+                    fill="none">
+                    <path d="M10 3V7M10 13V17M6 10H2M18 10H14" stroke="currentColor" stroke-width="1.5" />
+                    <circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5" />
+                </svg><span>Servicios</span></a>
+            <a href="admin-ganancias.html" class="admin-sidebar-link active"><svg width="20" height="20"
+                    viewBox="0 0 20 20" fill="none">
+                    <path d="M3 15L7 11L11 13L17 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    <path d="M13 7H17V11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg><span>Ganancias</span></a>
+        </aside>
+
+        <main class="admin-content">
+            <h1 style="font-size: 28px; margin-bottom: 25px;">Ganancias y Finanzas</h1>
+
+            <!-- Filtros de Período -->
+            <div class="admin-section" style="margin-bottom: 20px;">
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <select style="padding: 10px; border: 1px solid #DDD; border-radius: 4px;">
+                        <option>Noviembre 2025</option>
+                        <option>Octubre 2025</option>
+                        <option>Septiembre 2025</option>
+                        <option>Todo 2025</option>
+                    </select>
+                    <button class="btn-primary">Generar Reporte</button>
+                </div>
+            </div>
+
+            <!-- Resumen Financiero -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Ingresos Totales</h3>
+                    <div class="stat-value">$124,580</div>
+                    <div class="stat-change">↑ 12.5% vs mes anterior</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Gastos Operativos</h3>
+                    <div class="stat-value">$45,200</div>
+                    <div class="stat-change">↑ 3.2% vs mes anterior</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Ganancia Neta</h3>
+                    <div class="stat-value">$79,380</div>
+                    <div class="stat-change">↑ 18.7% vs mes anterior</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Margen de Ganancia</h3>
+                    <div class="stat-value">63.7%</div>
+                    <div class="stat-change">↑ 4.2% vs mes anterior</div>
+                </div>
+            </div>
+
+            <!-- Desglose por Categoría -->
+            <div class="admin-section">
+                <h2>Ingresos por Categoría</h2>
+                <table class="crud-table">
+                    <thead>
+                        <tr>
+                            <th>Categoría</th>
+                            <th>Servicios/Ventas</th>
+                            <th>Ingresos</th>
+                            <th>% del Total</th>
+                            <th>Tendencia</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Hojalatería</strong></td>
+                            <td>15 servicios</td>
+                            <td>$52,400</td>
+                            <td>42.1%</td>
+                            <td><span class="badge success">↑ 15%</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pintura</strong></td>
+                            <td>12 servicios</td>
+                            <td>$38,900</td>
+                            <td>31.2%</td>
+                            <td><span class="badge success">↑ 8%</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Venta de Llantas</strong></td>
+                            <td>8 ventas</td>
+                            <td>$19,800</td>
+                            <td>15.9%</td>
+                            <td><span class="badge success">↑ 22%</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Venta de Aceites</strong></td>
+                            <td>24 ventas</td>
+                            <td>$8,380</td>
+                            <td>6.7%</td>
+                            <td><span class="badge warning">↓ 5%</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Accesorios</strong></td>
+                            <td>18 ventas</td>
+                            <td>$5,100</td>
+                            <td>4.1%</td>
+                            <td><span class="badge success">↑ 12%</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Gastos Desglosados -->
+            <div class="admin-section">
+                <h2>Gastos Operativos</h2>
+                <table class="crud-table">
+                    <thead>
+                        <tr>
+                            <th>Concepto</th>
+                            <th>Monto</th>
+                            <th>% del Total</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Nómina</td>
+                            <td>$28,000</td>
+                            <td>62.0%</td>
+                            <td><span class="badge success">Pagado</span></td>
+                        </tr>
+                        <tr>
+                            <td>Renta del Local</td>
+                            <td>$8,500</td>
+                            <td>18.8%</td>
+                            <td><span class="badge success">Pagado</span></td>
+                        </tr>
+                        <tr>
+                            <td>Servicios (Luz, Agua, Internet)</td>
+                            <td>$3,200</td>
+                            <td>7.1%</td>
+                            <td><span class="badge success">Pagado</span></td>
+                        </tr>
+                        <tr>
+                            <td>Compra de Inventario</td>
+                            <td>$4,800</td>
+                            <td>10.6%</td>
+                            <td><span class="badge warning">Pendiente</span></td>
+                        </tr>
+                        <tr>
+                            <td>Mantenimiento de Equipo</td>
+                            <td>$700</td>
+                            <td>1.5%</td>
+                            <td><span class="badge success">Pagado</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Gráfica Simulada -->
+            <div class="admin-section">
+                <h2>Tendencia de Ingresos (Últimos 6 Meses)</h2>
+                <div style="background: #f5f5f5; padding: 40px; text-align: center; border-radius: 8px;">
+                    <svg width="100%" height="300" viewBox="0 0 600 300" style="max-width: 100%;">
+                        <line x1="50" y1="250" x2="550" y2="250" stroke="#DDD" stroke-width="2" />
+                        <line x1="50" y1="50" x2="50" y2="250" stroke="#DDD" stroke-width="2" />
+                        <polyline points="50,200 150,180 250,150 350,120 450,100 550,80" fill="none" stroke="#FF9900"
+                            stroke-width="3" />
+                        <circle cx="50" cy="200" r="5" fill="#FF9900" />
+                        <circle cx="150" cy="180" r="5" fill="#FF9900" />
+                        <circle cx="250" cy="150" r="5" fill="#FF9900" />
+                        <circle cx="350" cy="120" r="5" fill="#FF9900" />
+                        <circle cx="450" cy="100" r="5" fill="#FF9900" />
+                        <circle cx="550" cy="80" r="5" fill="#FF9900" />
+                        <text x="50" y="270" text-anchor="middle" font-size="12">Jun</text>
+                        <text x="150" y="270" text-anchor="middle" font-size="12">Jul</text>
+                        <text x="250" y="270" text-anchor="middle" font-size="12">Ago</text>
+                        <text x="350" y="270" text-anchor="middle" font-size="12">Sep</text>
+                        <text x="450" y="270" text-anchor="middle" font-size="12">Oct</text>
+                        <text x="550" y="270" text-anchor="middle" font-size="12">Nov</text>
+                    </svg>
+                    <p style="margin-top: 20px; color: #666;">Crecimiento constante del 12.5% mensual promedio</p>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

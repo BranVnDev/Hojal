@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - AutoNova</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23232F3E' width='32' height='32'/%3E%3Cpath d='M8 14h16l-2 8H10l-2-8z' fill='%23FF9900'/%3E%3Ccircle cx='12' cy='24' r='2' fill='%23FF9900'/%3E%3Ccircle cx='20' cy='24' r='2' fill='%23FF9900'/%3E%3Cpath d='M10 14l2-6h8l2 6' stroke='%23FF9900' fill='none' stroke-width='1.5'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .admin-header {
+            background: #232F3E;
+            color: white;
+            padding: 15px 0;
+            border-bottom: 3px solid #FF9900;
+        }
+
+        .admin-header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .admin-header p {
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        .admin-layout {
+            display: flex;
+            min-height: calc(100vh - 80px);
+        }
+
+        .admin-sidebar {
+            width: 250px;
+            background: #1a1a1a;
+            color: white;
+            padding: 20px 0;
+        }
+
+        .admin-sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .admin-sidebar-link:hover {
+            background: #2a2a2a;
+            border-left-color: #FF9900;
+        }
+
+        .admin-sidebar-link.active {
+            background: #2a2a2a;
+            border-left-color: #FF9900;
+            font-weight: bold;
+        }
+
+        .admin-sidebar-link svg {
+            stroke: #FF9900;
+        }
+
+        .admin-content {
+            flex: 1;
+            padding: 30px;
+            background: #f5f5f5;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #FF9900;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card h3 {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #0F1111;
+            margin-bottom: 5px;
+        }
+
+        .stat-card .stat-change {
+            font-size: 12px;
+            color: #007600;
+        }
+
+        .stat-card .stat-change.negative {
+            color: #C7511F;
+        }
+
+        .admin-section {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .admin-section h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #0F1111;
+            border-bottom: 2px solid #FF9900;
+            padding-bottom: 10px;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .quick-action-btn {
+            padding: 15px;
+            background: #FF9900;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .quick-action-btn:hover {
+            background: #FA8900;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .recent-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .recent-table th {
+            background: #F0F2F2;
+            padding: 12px;
+            text-align: left;
+            font-size: 13px;
+            color: #0F1111;
+            border-bottom: 2px solid #D5D9D9;
+        }
+
+        .recent-table td {
+            padding: 12px;
+            border-bottom: 1px solid #E8E8E8;
+            font-size: 14px;
+        }
+
+        .recent-table tr:hover {
+            background: #F7F8F8;
+        }
+
+        .badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .badge.success {
+            background: #E6F4EA;
+            color: #007600;
+        }
+
+        .badge.warning {
+            background: #FFF8E1;
+            color: #F57C00;
+        }
+
+        .badge.info {
+            background: #E3F2FD;
+            color: #0277BD;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="container">
+            <h1>🔧 Panel de Administración - AutoNova</h1>
+            <p>Bienvenido, Administrador | <a href="index.html" style="color: #FF9900;">Volver al sitio</a></p>
+        </div>
+    </header>
+
+    <!-- Admin Layout -->
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <a href="admin.html" class="admin-sidebar-link active">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <rect x="3" y="3" width="6" height="6" stroke="currentColor" stroke-width="1.5" />
+                    <rect x="11" y="3" width="6" height="6" stroke="currentColor" stroke-width="1.5" />
+                    <rect x="3" y="11" width="6" height="6" stroke="currentColor" stroke-width="1.5" />
+                    <rect x="11" y="11" width="6" height="6" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+                <span>Dashboard</span>
+            </a>
+            <a href="admin-empleados.html" class="admin-sidebar-link">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <circle cx="10" cy="6" r="3" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M4 17C4 13 6 11 10 11C14 11 16 13 16 17" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+                <span>Empleados</span>
+            </a>
+            <a href="admin-clientes.html" class="admin-sidebar-link">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <circle cx="7" cy="6" r="2" stroke="currentColor" stroke-width="1.5" />
+                    <circle cx="13" cy="6" r="2" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M3 15C3 13 4 12 7 12C10 12 11 13 11 15" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M9 15C9 13 10 12 13 12C16 12 17 13 17 15" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+                <span>Clientes</span>
+            </a>
+            <a href="admin-productos.html" class="admin-sidebar-link">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <rect x="3" y="5" width="14" height="12" rx="1" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M3 9H17" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+                <span>Productos</span>
+            </a>
+            <a href="admin-servicios.html" class="admin-sidebar-link">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M10 3V7M10 13V17M6 10H2M18 10H14" stroke="currentColor" stroke-width="1.5" />
+                    <circle cx="10" cy="10" r="3" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+                <span>Servicios</span>
+            </a>
+            <a href="admin-ganancias.html" class="admin-sidebar-link">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M3 15L7 11L11 13L17 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    <path d="M13 7H17V11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+                <span>Ganancias</span>
+            </a>
+            <a href="admin-reportes.html" class="admin-sidebar-link">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <rect x="4" y="3" width="12" height="14" rx="1" stroke="currentColor" stroke-width="1.5" />
+                    <path d="M8 7H12M8 10H12M8 13H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+                <span>Reportes</span>
+            </a>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-content">
+            <h1 style="font-size: 28px; margin-bottom: 25px;">Dashboard General</h1>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Ventas del Mes</h3>
+                    <div class="stat-value">$124,580</div>
+                    <div class="stat-change">↑ 12.5% vs mes anterior</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Servicios Activos</h3>
+                    <div class="stat-value">23</div>
+                    <div class="stat-change">↑ 5 nuevos esta semana</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Clientes Totales</h3>
+                    <div class="stat-value">1,247</div>
+                    <div class="stat-change">↑ 34 este mes</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Productos en Stock</h3>
+                    <div class="stat-value">856</div>
+                    <div class="stat-change negative">↓ 12 requieren reposición</div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="admin-section">
+                <h2>Acciones Rápidas</h2>
+                <div class="quick-actions">
+                    <button class="quick-action-btn" onclick="window.location.href='admin-empleados.html'">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <circle cx="10" cy="10" r="8" stroke="white" stroke-width="2" />
+                            <path d="M10 6V14M6 10H14" stroke="white" stroke-width="2" />
+                        </svg>
+                        Nuevo Empleado
+                    </button>
+                    <button class="quick-action-btn" onclick="window.location.href='admin-clientes.html'">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <circle cx="10" cy="10" r="8" stroke="white" stroke-width="2" />
+                            <path d="M10 6V14M6 10H14" stroke="white" stroke-width="2" />
+                        </svg>
+                        Nuevo Cliente
+                    </button>
+                    <button class="quick-action-btn" onclick="window.location.href='admin-productos.html'">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <circle cx="10" cy="10" r="8" stroke="white" stroke-width="2" />
+                            <path d="M10 6V14M6 10H14" stroke="white" stroke-width="2" />
+                        </svg>
+                        Nuevo Producto
+                    </button>
+                    <button class="quick-action-btn" onclick="window.location.href='admin-servicios.html'">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <circle cx="10" cy="10" r="8" stroke="white" stroke-width="2" />
+                            <path d="M10 6V14M6 10H14" stroke="white" stroke-width="2" />
+                        </svg>
+                        Nuevo Servicio
+                    </button>
+                </div>
+            </div>
+
+            <!-- Recent Services -->
+            <div class="admin-section">
+                <h2>Servicios Recientes</h2>
+                <table class="recent-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Vehículo</th>
+                            <th>Servicio</th>
+                            <th>Estado</th>
+                            <th>Fecha</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#SRV-2025-045</td>
+                            <td>Juan Pérez</td>
+                            <td>Honda Civic 2020</td>
+                            <td>Hojalatería + Pintura</td>
+                            <td><span class="badge warning">En Proceso</span></td>
+                            <td>18 Nov 2025</td>
+                            <td>$8,500</td>
+                        </tr>
+                        <tr>
+                            <td>#SRV-2025-044</td>
+                            <td>María González</td>
+                            <td>Toyota Corolla 2019</td>
+                            <td>Cambio de Llantas</td>
+                            <td><span class="badge success">Completado</span></td>
+                            <td>17 Nov 2025</td>
+                            <td>$3,200</td>
+                        </tr>
+                        <tr>
+                            <td>#SRV-2025-043</td>
+                            <td>Carlos Ramírez</td>
+                            <td>Nissan Versa 2021</td>
+                            <td>Reparación de Facia</td>
+                            <td><span class="badge info">Cotizado</span></td>
+                            <td>16 Nov 2025</td>
+                            <td>$4,800</td>
+                        </tr>
+                        <tr>
+                            <td>#SRV-2025-042</td>
+                            <td>Ana Martínez</td>
+                            <td>Mazda 3 2018</td>
+                            <td>Pintura Completa</td>
+                            <td><span class="badge success">Completado</span></td>
+                            <td>15 Nov 2025</td>
+                            <td>$12,000</td>
+                        </tr>
+                        <tr>
+                            <td>#SRV-2025-041</td>
+                            <td>Luis Hernández</td>
+                            <td>VW Jetta 2022</td>
+                            <td>Hojalatería Menor</td>
+                            <td><span class="badge warning">En Proceso</span></td>
+                            <td>14 Nov 2025</td>
+                            <td>$2,500</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

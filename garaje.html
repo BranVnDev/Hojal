@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garaje Virtual 3D - AutoNova</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23232F3E' width='32' height='32'/%3E%3Cpath d='M8 14h16l-2 8H10l-2-8z' fill='%23FF9900'/%3E%3Ccircle cx='12' cy='24' r='2' fill='%23FF9900'/%3E%3Ccircle cx='20' cy='24' r='2' fill='%23FF9900'/%3E%3Cpath d='M10 14l2-6h8l2 6' stroke='%23FF9900' fill='none' stroke-width='1.5'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .garage-container {
+            display: flex;
+            height: calc(100vh - 150px);
+            gap: 20px;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .viewer-3d {
+            flex: 2;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            border-radius: 12px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .car-placeholder {
+            text-align: center;
+            color: white;
+        }
+
+        .car-placeholder svg {
+            width: 300px;
+            height: 200px;
+            opacity: 0.3;
+        }
+
+        .viewer-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 50px;
+        }
+
+        .control-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #FF9900;
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .control-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(255, 153, 0, 0.5);
+        }
+
+        .damage-panel {
+            flex: 1;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            overflow-y: auto;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .damage-panel h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #0F1111;
+            border-bottom: 3px solid #FF9900;
+            padding-bottom: 10px;
+        }
+
+        .damage-item {
+            background: #F7F8F8;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #FF9900;
+        }
+
+        .damage-item h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: #0F1111;
+        }
+
+        .damage-item p {
+            font-size: 14px;
+            color: #565959;
+            margin-bottom: 10px;
+        }
+
+        .damage-severity {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .severity-high {
+            background: #FFE6E6;
+            color: #C7511F;
+        }
+
+        .severity-medium {
+            background: #FFF8E1;
+            color: #F57C00;
+        }
+
+        .severity-low {
+            background: #E6F4EA;
+            color: #007600;
+        }
+
+        .parts-selector {
+            margin-top: 20px;
+        }
+
+        .part-option {
+            background: white;
+            border: 2px solid #D5D9D9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .part-option:hover {
+            border-color: #FF9900;
+            box-shadow: 0 2px 8px rgba(255, 153, 0, 0.2);
+        }
+
+        .part-option.selected {
+            border-color: #FF9900;
+            background: #FFF8F0;
+        }
+
+        .part-option h5 {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .part-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #FF9900;
+        }
+
+        .quote-summary {
+            background: #232F3E;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .quote-summary h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .quote-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .quote-total {
+            border-top: 2px solid #FF9900;
+            padding-top: 15px;
+            margin-top: 15px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                        <h1>AutoNova</h1>
+                        <span class="tagline">Hojalatería y Refacciones</span>
+                    </div>
+                    <div class="search-container">
+                        <select class="search-category">
+                            <option>Todas las categorías</option>
+                        </select>
+                        <input type="text" class="search-input" placeholder="Buscar refacciones, servicios...">
+                        <button class="search-btn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="2" />
+                                <path d="M14 14L18 18" stroke="currentColor" stroke-width="2" />
+                            </svg></button>
+                    </div>
+                    <div class="header-actions">
+                        <a href="index.html" class="header-link"><span class="small">Hola, Usuario</span><span
+                                class="bold">Cuenta y Listas</span></a>
+                        <a href="pedidos.html" class="header-link"><span class="small">Devoluciones</span><span
+                                class="bold">y Pedidos</span></a>
+                        <a href="#" class="cart-link"><svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                <path d="M6 6H8L11 20H25L28 10H10" stroke="currentColor" stroke-width="2" />
+                                <circle cx="12" cy="26" r="2" fill="currentColor" />
+                                <circle cx="24" cy="26" r="2" fill="currentColor" />
+                            </svg><span class="cart-count">0</span><span class="bold">Carrito</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="header-nav">
+            <div class="container">
+                <nav class="nav-links">
+                    <a href="index.html">Dashboard</a>
+                    <a href="#">Ofertas del Día</a>
+                    <a href="garaje.html">Garaje Virtual 3D</a>
+                    <a href="servicio.html">Centro de Servicio</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="garage-container">
+        <!-- Visor 3D -->
+        <div class="viewer-3d">
+            <div class="car-placeholder">
+                <svg viewBox="0 0 300 200" fill="none">
+                    <rect x="50" y="80" width="200" height="60" rx="5" stroke="#FF9900" stroke-width="3" />
+                    <path d="M70 80L90 40H210L230 80" stroke="#FF9900" stroke-width="3" />
+                    <circle cx="90" cy="140" r="15" stroke="#FF9900" stroke-width="3" />
+                    <circle cx="210" cy="140" r="15" stroke="#FF9900" stroke-width="3" />
+                    <path d="M100 90H200" stroke="#FF9900" stroke-width="2" />
+                </svg>
+                <h3 style="margin-top: 20px;">Modelo 3D del Vehículo</h3>
+                <p style="opacity: 0.7;">Honda Civic 2020 - Plata</p>
+            </div>
+
+            <div class="viewer-controls">
+                <button class="control-btn" title="Rotar Izquierda">↶</button>
+                <button class="control-btn" title="Vista Frontal">⬆</button>
+                <button class="control-btn" title="Vista Trasera">⬇</button>
+                <button class="control-btn" title="Rotar Derecha">↷</button>
+            </div>
+        </div>
+
+        <!-- Panel de Daños y Cotización -->
+        <div class="damage-panel">
+            <h2>Diagnóstico de Daños</h2>
+
+            <div class="damage-item">
+                <h4>Puerta Delantera Derecha</h4>
+                <span class="damage-severity severity-high">Severidad Alta</span>
+                <p>Abolladura profunda de 15cm. Requiere desabollado y repintado completo.</p>
+
+                <div class="parts-selector">
+                    <p style="font-weight: bold; margin-bottom: 10px;">Opciones de Reparación:</p>
+                    <div class="part-option selected">
+                        <h5>Reparación Estándar</h5>
+                        <p style="font-size: 12px; color: #666;">Desabollado + Pintura</p>
+                        <span class="part-price">$3,500</span>
+                    </div>
+                    <div class="part-option">
+                        <h5>Reemplazo de Puerta (Original)</h5>
+                        <p style="font-size: 12px; color: #666;">Puerta nueva Honda + Instalación</p>
+                        <span class="part-price">$8,900</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="damage-item">
+                <h4>Facia Delantera</h4>
+                <span class="damage-severity severity-medium">Severidad Media</span>
+                <p>Rayones superficiales. Requiere pulido y retoque de pintura.</p>
+
+                <div class="parts-selector">
+                    <div class="part-option selected">
+                        <h5>Pulido y Retoque</h5>
+                        <p style="font-size: 12px; color: #666;">Reparación de rayones</p>
+                        <span class="part-price">$1,200</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="damage-item">
+                <h4>Espejo Lateral Izquierdo</h4>
+                <span class="damage-severity severity-low">Severidad Baja</span>
+                <p>Espejo roto. Requiere reemplazo.</p>
+
+                <div class="parts-selector">
+                    <div class="part-option">
+                        <h5>Espejo Genérico</h5>
+                        <p style="font-size: 12px; color: #666;">Compatible con tu modelo</p>
+                        <span class="part-price">$450</span>
+                    </div>
+                    <div class="part-option selected">
+                        <h5>Espejo Original Honda</h5>
+                        <p style="font-size: 12px; color: #666;">Pieza OEM</p>
+                        <span class="part-price">$890</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resumen de Cotización -->
+            <div class="quote-summary">
+                <h3>Resumen de Cotización</h3>
+                <div class="quote-line">
+                    <span>Reparación Puerta Derecha</span>
+                    <span>$3,500</span>
+                </div>
+                <div class="quote-line">
+                    <span>Pulido Facia</span>
+                    <span>$1,200</span>
+                </div>
+                <div class="quote-line">
+                    <span>Espejo Original</span>
+                    <span>$890</span>
+                </div>
+                <div class="quote-line">
+                    <span>Mano de Obra</span>
+                    <span>$2,100</span>
+                </div>
+                <div class="quote-total">
+                    <div class="quote-line">
+                        <span>TOTAL ESTIMADO</span>
+                        <span>$7,690</span>
+                    </div>
+                </div>
+                <button class="btn-primary"
+                    style="width: 100%; margin-top: 15px; padding: 12px; font-size: 16px;">Solicitar Servicio</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h4>Conócenos</h4>
+                    <ul>
+                        <li><a href="#">Acerca de AutoNova</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Servicio al Cliente</h4>
+                    <ul>
+                        <li><a href="#">Tu cuenta</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Servicios</h4>
+                    <ul>
+                        <li><a href="#">Hojalatería</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AutoNova - Hojalatería y Refacciones</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

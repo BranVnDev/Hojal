@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda - AutoNova</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23232F3E' width='32' height='32'/%3E%3Cpath d='M8 14h16l-2 8H10l-2-8z' fill='%23FF9900'/%3E%3Ccircle cx='12' cy='24' r='2' fill='%23FF9900'/%3E%3Ccircle cx='20' cy='24' r='2' fill='%23FF9900'/%3E%3Cpath d='M10 14l2-6h8l2 6' stroke='%23FF9900' fill='none' stroke-width='1.5'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .store-container {
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .section-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid #D5D9D9;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: #FF9900;
+            color: white;
+            border-color: #FF9900;
+        }
+
+        .tab-btn:hover {
+            border-color: #FF9900;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .filters-section {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .filter-group label {
+            font-size: 11px;
+            color: #565959;
+            font-weight: bold;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 6px 10px;
+            border: 1px solid #D5D9D9;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid #DDD;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            transform: translateY(-1px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: #f5f5f5;
+        }
+
+        .product-info {
+            padding: 10px;
+        }
+
+        .product-category {
+            font-size: 11px;
+            color: #007185;
+            margin-bottom: 3px;
+        }
+
+        .product-title {
+            font-size: 13px;
+            color: #0F1111;
+            margin-bottom: 5px;
+            font-weight: normal;
+            line-height: 1.3;
+            min-height: 34px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .product-rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 6px;
+        }
+
+        .stars {
+            color: #FFA41C;
+            font-size: 12px;
+        }
+
+        .reviews-count {
+            font-size: 11px;
+            color: #007185;
+        }
+
+        .product-price {
+            font-size: 20px;
+            color: #0F1111;
+            margin-bottom: 6px;
+        }
+
+        .product-price sup {
+            font-size: 12px;
+        }
+
+        .product-stock {
+            font-size: 11px;
+            color: #007600;
+            margin-bottom: 8px;
+        }
+
+        .product-stock.low {
+            color: #C7511F;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 8px;
+            background: #FFD814;
+            border: 1px solid #FCD200;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .add-to-cart-btn:hover {
+            background: #F7CA00;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .service-card {
+            background: white;
+            border: 2px solid #D5D9D9;
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.2s;
+        }
+
+        .service-card:hover {
+            border-color: #FF9900;
+            box-shadow: 0 4px 12px rgba(255, 153, 0, 0.15);
+        }
+
+        .service-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .service-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #0F1111;
+            margin-bottom: 10px;
+        }
+
+        .service-description {
+            font-size: 13px;
+            color: #565959;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .service-price {
+            font-size: 24px;
+            color: #FF9900;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 15px;
+        }
+
+        .service-features li {
+            font-size: 12px;
+            color: #0F1111;
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .service-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #007600;
+            font-weight: bold;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 30px;
+            padding: 20px 0;
+        }
+
+        .pagination button {
+            padding: 8px 12px;
+            background: white;
+            border: 1px solid #D5D9D9;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .pagination button:hover:not(:disabled) {
+            background: #F7F8F8;
+        }
+
+        .pagination button.active {
+            background: #FF9900;
+            color: white;
+            border-color: #FF9900;
+        }
+
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-top">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                        <h1>AutoNova</h1>
+                        <span class="tagline">Hojalatería y Refacciones</span>
+                    </div>
+                    <div class="search-container">
+                        <select class="search-category">
+                            <option>Todas las categorías</option>
+                            <option>Hojalatería</option>
+                            <option>Llantas</option>
+                            <option>Aceites</option>
+                            <option>Pintura</option>
+                        </select>
+                        <input type="text" class="search-input" placeholder="Buscar refacciones, servicios...">
+                        <button class="search-btn"><svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="2" />
+                                <path d="M14 14L18 18" stroke="currentColor" stroke-width="2" />
+                            </svg></button>
+                    </div>
+                    <div class="header-actions">
+                        <a href="index.html" class="header-link"><span class="small">Hola, Usuario</span><span
+                                class="bold">Cuenta y Listas</span></a>
+                        <a href="pedidos.html" class="header-link"><span class="small">Devoluciones</span><span
+                                class="bold">y Pedidos</span></a>
+                        <a href="carrito.html" class="cart-link"><svg width="32" height="32" viewBox="0 0 32 32"
+                                fill="none">
+                                <path d="M6 6H8L11 20H25L28 10H10" stroke="currentColor" stroke-width="2" />
+                                <circle cx="12" cy="26" r="2" fill="currentColor" />
+                                <circle cx="24" cy="26" r="2" fill="currentColor" />
+                            </svg><span class="cart-count" id="cartCount">0</span><span class="bold">Carrito</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="header-nav">
+            <div class="container">
+                <nav class="nav-links"><a href="index.html">Dashboard</a><a href="tienda.html">Tienda</a><a
+                        href="garaje.html">Garaje Virtual 3D</a><a href="servicio.html">Centro de Servicio</a></nav>
+            </div>
+        </div>
+    </header>
+
+    <div class="sidebar-controls" id="sidebarControls">
+        <span class="controls-label">Posición del menú:</span>
+        <button class="control-btn active" onclick="setSidebarPosition('left')" title="Sidebar Izquierda"
+            data-position="left"><svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <rect x="2" y="2" width="6" height="16" stroke="currentColor" stroke-width="1.5" />
+                <rect x="10" y="2" width="8" height="16" stroke="currentColor" stroke-width="1.5" />
+            </svg></button>
+        <button class="control-btn" onclick="setSidebarPosition('right')" title="Sidebar Derecha"
+            data-position="right"><svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <rect x="2" y="2" width="8" height="16" stroke="currentColor" stroke-width="1.5" />
+                <rect x="12" y="2" width="6" height="16" stroke="currentColor" stroke-width="1.5" />
+            </svg></button>
+        <button class="control-btn" onclick="setSidebarPosition('top')" title="Sidebar Arriba" data-position="top"><svg
+                width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <rect x="2" y="2" width="16" height="6" stroke="currentColor" stroke-width="1.5" />
+                <rect x="2" y="10" width="16" height="8" stroke="currentColor" stroke-width="1.5" />
+            </svg></button>
+    </div>
+
+    <div class="store-container">
+        <h1 style="font-size: 28px; margin-bottom: 20px; color: #0F1111;">Tienda AutoNova</h1>
+
+        <div class="section-tabs">
+            <button class="tab-btn active" onclick="showTab('productos')">🛒 Productos</button>
+            <button class="tab-btn" onclick="showTab('servicios')">🔧 Servicios</button>
+        </div>
+
+        <div id="productos-tab" class="tab-content active">
+            <div class="filters-section">
+                <div class="filter-group"><label>Categoría</label><select id="categoryFilter">
+                        <option value="">Todas</option>
+                        <option value="llantas">Llantas</option>
+                        <option value="aceites">Aceites</option>
+                        <option value="pintura">Pintura</option>
+                        <option value="faros">Faros</option>
+                        <option value="frenos">Frenos</option>
+                    </select></div>
+                <div class="filter-group"><label>Ordenar por</label><select>
+                        <option>Más relevantes</option>
+                        <option>Precio: menor a mayor</option>
+                        <option>Precio: mayor a menor</option>
+                    </select></div>
+                <div class="filter-group"><label>Precio máximo</label><input type="number" placeholder="$0"
+                        style="width: 110px;"></div>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+            <div class="pagination" id="pagination"></div>
+        </div>
+
+        <div id="servicios-tab" class="tab-content">
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <div class="service-title">Hojalatería y Pintura</div>
+                    <div class="service-description">Reparación completa de abolladuras, rayones y pintura profesional
+                        con garantía.</div>
+                    <div class="service-price">Desde $1,500</div>
+                    <ul class="service-features">
+                        <li>Reparación de abolladuras</li>
+                        <li>Pintura automotriz profesional</li>
+                        <li>Igualación de color computarizada</li>
+                        <li>Garantía de 1 año</li>
+                    </ul><button class="add-to-cart-btn">Agendar Cita</button>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <div class="service-title">Diagnóstico Computarizado</div>
+                    <div class="service-description">Escaneo completo del sistema electrónico de tu vehículo con equipo
+                        de última generación.</div>
+                    <div class="service-price">$450</div>
+                    <ul class="service-features">
+                        <li>Escaneo de todos los módulos</li>
+                        <li>Lectura de códigos de error</li>
+                        <li>Reporte detallado impreso</li>
+                        <li>Recomendaciones de reparación</li>
+                    </ul><button class="add-to-cart-btn">Agendar Cita</button>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🛞</div>
+                    <div class="service-title">Alineación y Balanceo</div>
+                    <div class="service-description">Servicio completo de alineación computarizada y balanceo de
+                        llantas.</div>
+                    <div class="service-price">$650</div>
+                    <ul class="service-features">
+                        <li>Alineación computarizada 3D</li>
+                        <li>Balanceo de 4 llantas</li>
+                        <li>Revisión de suspensión</li>
+                        <li>Ajuste de presión</li>
+                    </ul><button class="add-to-cart-btn">Agendar Cita</button>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔩</div>
+                    <div class="service-title">Cambio de Aceite Premium</div>
+                    <div class="service-description">Servicio completo de cambio de aceite con filtro y revisión de 20
+                        puntos.</div>
+                    <div class="service-price">$850</div>
+                    <ul class="service-features">
+                        <li>Aceite sintético premium</li>
+                        <li>Filtro de aceite original</li>
+                        <li>Revisión de 20 puntos</li>
+                        <li>Lavado de motor</li>
+                    </ul><button class="add-to-cart-btn">Agendar Cita</button>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">⚡</div>
+                    <div class="service-title">Instalación Eléctrica</div>
+                    <div class="service-description">Instalación y reparación de sistemas eléctricos, alarmas y
+                        accesorios.</div>
+                    <div class="service-price">Desde $800</div>
+                    <ul class="service-features">
+                        <li>Instalación de alarmas</li>
+                        <li>Sistemas de audio</li>
+                        <li>Cámaras de reversa</li>
+                        <li>Reparación de circuitos</li>
+                    </ul><button class="add-to-cart-btn">Agendar Cita</button>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🛡️</div>
+                    <div class="service-title">Pulido y Encerado</div>
+                    <div class="service-description">Tratamiento completo de pintura con pulido profesional y cera
+                        protectora.</div>
+                    <div class="service-price">$1,200</div>
+                    <ul class="service-features">
+                        <li>Lavado profundo</li>
+                        <li>Pulido profesional</li>
+                        <li>Encerado con cera premium</li>
+                        <li>Protección UV</li>
+                    </ul><button class="add-to-cart-btn">Agendar Cita</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer" style="background: #232F3E; color: white; padding: 50px 0 20px; margin-top: 60px;">
+        <div class="container">
+            <div
+                style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 40px; padding-bottom: 30px; border-bottom: 1px solid #3a4553;">
+                <div>
+                    <h4 style="font-size: 16px; font-weight: bold; margin-bottom: 15px; color: #FF9900;">📍 Nuestra
+                        Ubicación</h4>
+                    <p style="font-size: 14px; color: #DDD; line-height: 1.6; margin: 0 0 15px 0;"><strong>AutoNova
+                            Hojalatería y Refacciones</strong><br>Av. Insurgentes Sur 1234<br>Col. Del Valle, CDMX
+                        03100<br>México</p>
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.9376545524287!2d-99.17967492471908!3d19.39077094142089!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d1ff35f5bd1563%3A0x6c366f0e2de02ff7!2sAv.%20Insurgentes%20Sur%2C%20Del%20Valle%2C%20Benito%20Ju%C3%A1rez%2C%20CDMX!5e0!3m2!1ses!2smx!4v1700000000000!5m2!1ses!2smx"
+                        width="100%" height="200"
+                        style="border: 2px solid #3a4553; border-radius: 8px; margin-top: 15px;" allowfullscreen=""
+                        loading="lazy"></iframe>
+                    <div style="background: #3a4553; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                        <div style="color: #FFD700; font-size: 20px; margin-bottom: 8px;">★★★★★</div>
+                        <div style="font-size: 13px; color: #DDD;"><strong>4.8/5.0</strong> - Basado en 1,234
+                            reseñas<br><a href="#" style="color: #FF9900; text-decoration: none;">Ver todas las reseñas
+                                →</a></div>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="font-size: 16px; font-weight: bold; margin-bottom: 15px; color: #FF9900;">Enlaces Rápidos
+                    </h4>
+                    <ul style="list-style: none; padding: 0; margin: 0;">
+                        <li style="margin-bottom: 10px;"><a href="index.html"
+                                style="color: #DDD; text-decoration: none; font-size: 14px;">Dashboard</a></li>
+                        <li style="margin-bottom: 10px;"><a href="tienda.html"
+                                style="color: #DDD; text-decoration: none; font-size: 14px;">Tienda</a></li>
+                        <li style="margin-bottom: 10px;"><a href="garaje.html"
+                                style="color: #DDD; text-decoration: none; font-size: 14px;">Garaje Virtual 3D</a></li>
+                        <li style="margin-bottom: 10px;"><a href="servicio.html"
+                                style="color: #DDD; text-decoration: none; font-size: 14px;">Centro de Servicio</a></li>
+                        <li style="margin-bottom: 10px;"><a href="pedidos.html"
+                                style="color: #DDD; text-decoration: none; font-size: 14px;">Mis Pedidos</a></li>
+                        <li style="margin-bottom: 10px;"><a href="carrito.html"
+                                style="color: #DDD; text-decoration: none; font-size: 14px;">Carrito</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="font-size: 16px; font-weight: bold; margin-bottom: 15px; color: #FF9900;">Contacto</h4>
+                    <div style="margin-bottom: 12px; font-size: 14px; color: #DDD;">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;"><span
+                                style="color: #FF9900;">📞</span><a href="tel:+525555551234"
+                                style="color: #DDD; text-decoration: none;">+52 (55) 5555-1234</a></div>
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;"><span
+                                style="color: #FF9900;">📱</span><a href="https://wa.me/525555551234"
+                                style="color: #DDD; text-decoration: none;">WhatsApp</a></div>
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;"><span
+                                style="color: #FF9900;">✉️</span><a href="mailto:contacto@autonova.mx"
+                                style="color: #DDD; text-decoration: none;">contacto@autonova.mx</a></div>
+                        <div style="display: flex; align-items: center; gap: 10px;"><span
+                                style="color: #FF9900;">🕐</span><span>Lun-Vie: 8:00-18:00<br>Sáb: 9:00-14:00</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h4 style="font-size: 16px; font-weight: bold; margin-bottom: 15px; color: #FF9900;">Síguenos</h4>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <a href="#"
+                            style="width: 40px; height: 40px; background: #3a4553; border-radius: 50%; display: flex; align-items: center; justify-content: center;"
+                            onmouseover="this.style.background='#FF9900'"
+                            onmouseout="this.style.background='#3a4553'"><svg width="20" height="20" fill="white"
+                                viewBox="0 0 24 24">
+                                <path
+                                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                            </svg></a>
+                        <a href="#"
+                            style="width: 40px; height: 40px; background: #3a4553; border-radius: 50%; display: flex; align-items: center; justify-content: center;"
+                            onmouseover="this.style.background='#FF9900'"
+                            onmouseout="this.style.background='#3a4553'"><svg width="20" height="20" fill="white"
+                                viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg></a>
+                        <a href="#"
+                            style="width: 40px; height: 40px; background: #3a4553; border-radius: 50%; display: flex; align-items: center; justify-content: center;"
+                            onmouseover="this.style.background='#FF9900'"
+                            onmouseout="this.style.background='#3a4553'"><svg width="20" height="20" fill="white"
+                                viewBox="0 0 24 24">
+                                <path
+                                    d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+                            </svg></a>
+                        <a href="#"
+                            style="width: 40px; height: 40px; background: #3a4553; border-radius: 50%; display: flex; align-items: center; justify-content: center;"
+                            onmouseover="this.style.background='#FF9900'"
+                            onmouseout="this.style.background='#3a4553'"><svg width="20" height="20" fill="white"
+                                viewBox="0 0 24 24">
+                                <path
+                                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                            </svg></a>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <h4 style="font-size: 14px; font-weight: bold; margin-bottom: 10px; color: #FF9900;">Métodos de
+                            Pago</h4>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;"><span
+                                style="background: white; padding: 5px 10px; border-radius: 4px; font-size: 11px; color: #232F3E; font-weight: bold;">💳
+                                VISA</span><span
+                                style="background: white; padding: 5px 10px; border-radius: 4px; font-size: 11px; color: #232F3E; font-weight: bold;">💳
+                                MC</span><span
+                                style="background: white; padding: 5px 10px; border-radius: 4px; font-size: 11px; color: #232F3E; font-weight: bold;">💵
+                                Efectivo</span></div>
+                    </div>
+                </div>
+            </div>
+            <div style="padding-top: 20px; text-align: center;">
+                <p style="color: #DDD; font-size: 13px; margin: 0;">&copy; 2025 AutoNova - Hojalatería y Refacciones |
+                    Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="cart.js"></script>
+    <script>
+        const products = [
+            { cat: 'llantas', img: 'https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=300&h=200&fit=crop', name: 'Llanta Michelin Pilot Sport 4 - 225/45R17', rating: 5, reviews: 1234, price: 2499 },
+            { cat: 'aceites', img: 'https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=300&h=200&fit=crop', name: 'Aceite Sintético Castrol EDGE 5W-30 - 5L', rating: 4, reviews: 856, price: 349 },
+            { cat: 'pintura', img: 'https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=300&h=200&fit=crop', name: 'Kit de Pintura Automotriz DuPont', rating: 5, reviews: 432, price: 1299 },
+            { cat: 'faros', img: 'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=300&h=200&fit=crop', name: 'Faro Delantero Universal LED', rating: 4, reviews: 678, price: 899, stock: 'low' },
+            { cat: 'frenos', img: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=300&h=200&fit=crop', name: 'Balatas Brembo Premium - Juego Completo', rating: 5, reviews: 1089, price: 1599 },
+            { cat: 'llantas', img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=300&h=200&fit=crop', name: 'Llanta Goodyear Eagle F1 - 245/40R18', rating: 5, reviews: 892, price: 3199 },
+            { cat: 'aceites', img: 'https://images.unsplash.com/photo-1625047509168-a7026f36de04?w=300&h=200&fit=crop', name: 'Aceite Mobil 1 Advanced 0W-20', rating: 5, reviews: 1456, price: 429 },
+            { cat: 'pintura', img: 'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=300&h=200&fit=crop', name: 'Pintura en Spray Profesional', rating: 4, reviews: 234, price: 189 },
+            { cat: 'llantas', img: 'https://images.unsplash.com/photo-1606220838315-056192d5e927?w=300&h=200&fit=crop', name: 'Llanta Pirelli P Zero - 255/35R19', rating: 5, reviews: 1567, price: 4299 },
+            { cat: 'aceites', img: 'https://images.unsplash.com/photo-1615906655593-ad0386982a0f?w=300&h=200&fit=crop', name: 'Aceite Shell Helix Ultra 5W-40', rating: 4, reviews: 678, price: 389 },
+            { cat: 'frenos', img: 'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=300&h=200&fit=crop', name: 'Discos de Freno Ventilados - Par', rating: 5, reviews: 789, price: 1899 },
+            { cat: 'faros', img: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=300&h=200&fit=crop', name: 'Kit Faros Xenon HID 6000K', rating: 4, reviews: 334, price: 1499 },
+            { cat: 'llantas', img: 'https://images.unsplash.com/photo-1617886903355-9354bb57751f?w=300&h=200&fit=crop', name: 'Llanta Continental ExtremeContact - 235/45R18', rating: 5, reviews: 1345, price: 2899 },
+            { cat: 'pintura', img: 'https://images.unsplash.com/photo-1513828583688-c52646db42da?w=300&h=200&fit=crop', name: 'Pulidor y Cera Meguiars Ultimate', rating: 5, reviews: 890, price: 449 },
+            { cat: 'aceites', img: 'https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=300&h=200&fit=crop', name: 'Aceite Valvoline Full Synthetic', rating: 4, reviews: 567, price: 369 },
+            { cat: 'frenos', img: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=300&h=200&fit=crop', name: 'Kit Completo de Frenos Bosch', rating: 5, reviews: 923, price: 2499 }
+        ];
+        let currentPage = 1; const itemsPerPage = 12;
+        function renderProducts(page = 1) { const start = (page - 1) * itemsPerPage; const end = start + itemsPerPage; const pageProducts = products.slice(start, end); document.getElementById('productsGrid').innerHTML = pageProducts.map(p => `<div class="product-card" data-category="${p.cat}"><img src="${p.img}" alt="${p.name}" class="product-image"><div class="product-info"><div class="product-category">${p.cat.charAt(0).toUpperCase() + p.cat.slice(1)}</div><h3 class="product-title">${p.name}</h3><div class="product-rating"><span class="stars">${'★'.repeat(p.rating)}${'☆'.repeat(5 - p.rating)}</span><span class="reviews-count">(${p.reviews.toLocaleString()})</span></div><div class="product-price">$${p.price.toLocaleString()}<sup>00</sup></div><div class="product-stock ${p.stock || ''}">${p.stock ? 'Últimas unidades' : 'En stock'}</div><button class="add-to-cart-btn" onclick="addToCart('${p.name}',${p.price},'${p.img}')">Agregar al carrito</button></div></div>`).join(''); renderPagination(); }
+        function renderPagination() { const totalPages = Math.ceil(products.length / itemsPerPage); let html = `<button onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>← Anterior</button>`; for (let i = 1; i <= totalPages; i++) { html += `<button class="${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">${i}</button>`; } html += `<button onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>Siguiente →</button>`; document.getElementById('pagination').innerHTML = html; }
+        function changePage(page) { const totalPages = Math.ceil(products.length / itemsPerPage); if (page < 1 || page > totalPages) return; currentPage = page; renderProducts(page); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        function showTab(tab) { document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active')); document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active')); event.target.classList.add('active'); document.getElementById(tab + '-tab').classList.add('active'); }
+        renderProducts(1);
+    </script>
+</body>
+
+</html>
